@@ -63,3 +63,15 @@ hl.env("HYPRCURSOR_SIZE", "24")
 -- Find its class with: hyprctl clients
 -- o.transparent_window("my-app")
 -- o.transparent_window("my-app", "0.9 0.85") -- Custom active/inactive opacity.
+
+-- Android Studio emulator: float it and drop decorations so the transparent
+-- device frame (and the side toolbar) render cleanly instead of on black.
+o.window("^(Emulator)$", {
+  float = true,
+  no_shadow = true,
+  no_blur = true,
+  no_dim = true,
+  border_size = 0,
+  rounding = 0,
+  opacity = "1.0 override 1.0 override",
+})
