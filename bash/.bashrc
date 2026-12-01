@@ -32,3 +32,7 @@ source "$OMARCHY_PATH/default/bash/rc"
 
 # --- path ------------------------------------------------------------------
 # export PATH="$HOME/.local/bin:$PATH"
+
+# Android SDK (for Expo / React Native builds)
+export ANDROID_HOME="$HOME/Android/Sdk"
+export PATH="$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools"
