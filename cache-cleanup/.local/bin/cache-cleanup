@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Monthly cleanup of re-downloadable developer caches. Run by cache-cleanup.timer.
+set -u
+export PATH="/usr/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
+before=$(df --output=avail -B1M "$HOME" | tail -1)
+
+echo "npm cache";  mise exec -- npm cache clean --force 2>/dev/null || echo "  npm not available, skipped"
+echo "npx temp";   rm -rf "$HOME/.npm/_npx"
+echo "go cache";   command -v go >/dev/null && go clean -cache
+echo "mise cache"; command -v mise >/dev/null && mise cache clear
+echo "yay pkgs";   find "$HOME/.cache/yay" -mindepth 2 -maxdepth 2 -type f -name '*.pkg.tar.zst' -delete 2>/dev/null
+
+after=$(df --output=avail -B1M "$HOME" | tail -1)
+echo "Freed about $(( (after - before) )) MiB"

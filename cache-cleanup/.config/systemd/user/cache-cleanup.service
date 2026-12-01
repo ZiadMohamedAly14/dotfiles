@@ -1,0 +1,8 @@
+[Unit]
+Description=Clean re-downloadable developer caches (npm, go, mise, yay)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/cache-cleanup
+Nice=19
+IOSchedulingClass=idle
