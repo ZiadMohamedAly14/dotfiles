@@ -9,7 +9,7 @@ hl.env("GDK_SCALE", tostring(omarchy_gdk_scale))
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = omarchy_monitor_scale })
 
 -- This file is shared by every machine: keep it generic. A machine's own
--- outputs go in hosts/<hostname>.lua (loaded last, by host.lua).
+-- outputs go in hosts/<hostname>.lua (loaded after the shared files, by host.lua).
 
 -- Pin a specific monitor.
 -- hl.monitor({ output = "DP-2", mode = "2560x1440@144", position = "0x0", scale = 1 })

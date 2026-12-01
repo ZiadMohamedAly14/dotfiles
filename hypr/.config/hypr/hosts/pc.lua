@@ -1,5 +1,5 @@
 -- pc — desktop. NVIDIA GTX 1660 SUPER, one AOC 27G2G3 on DP-1.
--- Loaded last by host.lua; anything here overrides the shared files.
+-- Loaded by host.lua after the shared override files; anything here wins.
 
 hl.monitor({ output = "DP-1", mode = "1920x1080@165", position = "auto", scale = 1 })
 

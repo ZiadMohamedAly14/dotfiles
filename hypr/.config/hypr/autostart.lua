@@ -9,5 +9,5 @@
 -- instead:  ~/.config/omarchy/hooks/<event>.d/
 
 -- Last line on purpose: per-machine overrides (hosts/<hostname>.lua) load after
--- every shared file so they win. See host.lua.
+-- the other override files so they win. See host.lua.
 require("hypr.host")

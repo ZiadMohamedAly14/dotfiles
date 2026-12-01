@@ -1,5 +1,8 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # Monthly cleanup of re-downloadable developer caches. Run by cache-cleanup.timer.
+#
+# No `set -e` on purpose: each cache is independent, and one missing tool must
+# not stop the rest from being cleaned.
 set -u
 export PATH="/usr/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
 before=$(df --output=avail -B1M "$HOME" | tail -1)

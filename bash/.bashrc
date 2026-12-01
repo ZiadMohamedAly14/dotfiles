@@ -45,6 +45,7 @@ fi
 # ~/.config/bash/hosts/<hostname>.sh — add one to the bash package for a
 # machine that needs its own env. Every host file is stowed everywhere; only
 # the matching one is sourced. Keep this last so it can override the above.
-if [[ -r $HOME/.config/bash/hosts/$HOSTNAME.sh ]]; then
-  source "$HOME/.config/bash/hosts/$HOSTNAME.sh"
+# Short name, matching hypr/host.lua and the supplement's lib.sh.
+if [[ -r $HOME/.config/bash/hosts/${HOSTNAME%%.*}.sh ]]; then
+  source "$HOME/.config/bash/hosts/${HOSTNAME%%.*}.sh"
 fi
