@@ -33,6 +33,18 @@ source "$OMARCHY_PATH/default/bash/rc"
 # --- path ------------------------------------------------------------------
 # export PATH="$HOME/.local/bin:$PATH"
 
-# Android SDK (for Expo / React Native builds)
-export ANDROID_HOME="$HOME/Android/Sdk"
-export PATH="$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools"
+# Android SDK (Expo / React Native) — only where Android Studio installed it,
+# so machines without the dev group get no dangling PATH entries.
+if [[ -d $HOME/Android/Sdk ]]; then
+  export ANDROID_HOME="$HOME/Android/Sdk"
+  export ANDROID_USER_HOME="$HOME/.android"
+  export PATH="$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools"
+fi
+
+# --- per-machine -----------------------------------------------------------
+# ~/.config/bash/hosts/<hostname>.sh — add one to the bash package for a
+# machine that needs its own env. Every host file is stowed everywhere; only
+# the matching one is sourced. Keep this last so it can override the above.
+if [[ -r $HOME/.config/bash/hosts/$HOSTNAME.sh ]]; then
+  source "$HOME/.config/bash/hosts/$HOSTNAME.sh"
+fi
