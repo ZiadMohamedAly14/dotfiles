@@ -1,0 +1,26 @@
+{ "workbench.colorTheme": "Omarchy",
+"update.mode": "none",
+"workbench.iconTheme": "vscode-icons",
+"workbench.activityBar.compact": true,
+"window.menuBarVisibility": "compact",
+"workbench.activityBar.location": "top",
+"workbench.navigationControl.enabled": false,
+"workbench.browser.showInTitleBar": false,
+"chat.titleBar.openInAgentsWindow.enabled": false,
+"window.commandCenter": false,
+"git.confirmSync": false,
+"claudeCode.preferredLocation": "panel",
+"files.autoSave": "afterDelay",
+"editor.minimap.enabled": false,
+"settingsSync.ignoredSettings": [
+    "workbench.colorTheme"
+],
+"terminal.integrated.stickyScroll.enabled": false,
+"workbench.browser.openLocalhostLinks": false,
+"workbench.settings.applyToAllProfiles": [
+    "workbench.browser.openLocalhostLinks"
+],
+"claudeCode.hideOnboarding": true,
+"terminal.integrated.mouseWheelScrollSensitivity": 3,
+"terminal.integrated.gpuAcceleration": "off"
+}
